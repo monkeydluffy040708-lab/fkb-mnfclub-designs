@@ -1,98 +1,97 @@
 <!-- FKB Property Templates Catalog -->
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FKB Atelier — Property Templates Showcase &amp; Catalog</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'deep-plum': '#4A153B',
-        'soft-pinkish-beige': '#F5E6E4',
-        'soft-blush': '#FDF4F3',
-        'blush-elevated': '#FFF9F8',
-        'blush-muted': '#EAD7D5',
-        'plum-tint': '#6C3259',
-        'plum-subtle': '#D4C2CA',
-        'logo-black': '#000000',
-        'hot-pink': '#FF1493',
-        'light-primary': '#4A153B',
-        'light-on-primary': '#FDF4F3',
-        'light-secondary': '#FDF4F3',
-        'light-on-secondary': '#4A153B',
-        'light-surface': '#F5E6E4',
-        'light-on-surface': '#4A153B',
-        'light-surface-container': '#FDF4F3',
-        'light-on-surface-container': '#4A153B',
-        'light-surface-container-high': '#FFF9F8',
-        'light-on-surface-container-high': '#4A153B',
-        'light-outline': '#4A153B',
-        'light-outline-variant': '#D4C2CA',
-      },
-      borderRadius: {
-        'none': '0px',
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '32px',
-      },
-      fontFamily: {
-        'display': ['"Playfair Display"', 'sans-serif'],
-        'headline': ['"Playfair Display"', 'sans-serif'],
-        'title': ['"Playfair Display"', 'sans-serif'],
-        'body': ['"Raleway"', 'sans-serif'],
-        'label': ['"Raleway"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '240ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'deep-plum': '#4A153B',
+            'soft-pinkish-beige': '#F5E6E4',
+            'soft-blush': '#FDF4F3',
+            'blush-elevated': '#FFF9F8',
+            'blush-muted': '#EAD7D5',
+            'plum-tint': '#6C3259',
+            'plum-subtle': '#D4C2CA',
+            'logo-black': '#000000',
+            'hot-pink': '#FF1493',
+            'light-primary': '#4A153B',
+            'light-on-primary': '#FDF4F3',
+            'light-secondary': '#FDF4F3',
+            'light-on-secondary': '#4A153B',
+            'light-surface': '#F5E6E4',
+            'light-on-surface': '#4A153B',
+            'light-surface-container': '#FDF4F3',
+            'light-on-surface-container': '#4A153B',
+            'light-surface-container-high': '#FFF9F8',
+            'light-on-surface-container-high': '#4A153B',
+            'light-outline': '#4A153B',
+            'light-outline-variant': '#D4C2CA'
+          },
+          borderRadius: {
+            'none': '0px',
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px'
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '32px'
+          },
+          fontFamily: {
+            'display': ['"Playfair Display"', 'serif'],
+            'headline': ['"Playfair Display"', 'serif'],
+            'title': ['"Playfair Display"', 'serif'],
+            'body': ['"Raleway"', 'sans-serif'],
+            'label': ['"Raleway"', 'sans-serif']
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }]
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '240ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)'
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    .material-symbols-outlined {
       display: inline-block;
       width: 1em;
       height: 1em;
@@ -107,30 +106,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-soft-pinkish-beige text-deep-plum font-body antialiased selection:bg-blush-muted selection:text-deep-plum">
-  <div class="relative min-h-[1024px] overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="relative min-h-screen overflow-x-hidden">
 
     <!-- Subtle Low-Opacity Botanical Floral Watermark Texture -->
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 opacity-[0.06] text-deep-plum">
       <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="botanical-floral-watermark" width="320" height="320" patternUnits="userSpaceOnUse">
-            <!-- Delicate botanical stem & blossom motif -->
             <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M80 280 C82 220, 108 175, 130 120 C145 82, 140 50, 148 28"></path>
               <path d="M108 175 C80 162, 56 144, 42 122 C65 122, 88 138, 108 175 Z"></path>
               <path d="M126 132 C154 118, 180 108, 198 86 C176 82, 150 98, 126 132 Z"></path>
               <path d="M92 228 C64 218, 44 202, 32 184 C54 184, 74 200, 92 228 Z"></path>
-              <!-- Rose / Peony Bloom -->
               <circle cx="148" cy="28" r="10"></circle>
               <path d="M148 10 C158 10, 166 18, 166 28 C166 38, 158 46, 148 46 C138 46, 130 38, 130 28 C130 18, 138 10, 148 10 Z"></path>
               <path d="M148 4 C164 4, 174 16, 172 30 C170 42, 160 52, 148 52 C136 52, 126 42, 124 30 C122 16, 132 4, 148 4 Z"></path>
-              <!-- Secondary sprig -->
               <path d="M248 296 C252 246, 232 210, 218 170"></path>
               <path d="M242 238 C264 228, 282 214, 294 196 C274 196, 256 212, 242 238 Z"></path>
               <path d="M228 198 C206 188, 190 174, 178 158 C196 158, 214 172, 228 198 Z"></path>
               <circle cx="218" cy="170" r="7"></circle>
               <path d="M218 156 C226 156, 232 162, 232 170 C232 178, 226 184, 218 184 C210 184, 204 178, 204 170 C204 162, 210 156, 218 156 Z"></path>
-              <!-- Scattered small petals -->
               <path d="M46 58 C54 50, 64 52, 66 60 C58 64, 50 64, 46 58 Z"></path>
               <path d="M276 74 C284 66, 294 68, 296 76 C288 80, 280 80, 276 74 Z"></path>
             </g>
@@ -140,8 +135,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </svg>
     </div>
 
-    <!-- Top Navigation Bar -->
-    <header class="relative z-20 border-b border-deep-plum bg-soft-pinkish-beige/90">
+    <!-- Top Navigation Bar (Owner Login Removed) -->
+    <header class="relative z-20 border-b border-deep-plum bg-soft-pinkish-beige/90 backdrop-blur-sm">
       <div class="max-w-[1280px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
         <!-- Left: Sharp Black Square Logo with Vibrant Hot Pink "FKB" -->
         <a href="#top" aria-label="FKB Atelier Home" class="shrink-0 flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
@@ -150,24 +145,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </a>
 
-        <!-- Center: Sleek Search Bar -->
-        <div class="flex-1 max-w-xl">
-          <!-- COMPONENT: searchbar-standard -->
-          <form id="catalog-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full">
+        <!-- Center/Right: Sleek Search Bar -->
+        <div class="flex-1 max-w-xl ml-auto">
+          <form id="catalog-search-form" role="search" class="relative flex items-center w-full">
             <input id="search-input-01" type="search" aria-label="Search property templates" placeholder="Search studios, yachts, chapels..." class="w-full pl-5 pr-11 py-2.5 rounded-full bg-soft-blush text-deep-plum placeholder:text-plum-tint border border-deep-plum font-body text-body-md focus:outline-none focus:ring-2 focus:ring-deep-plum">
             <button type="submit" aria-label="Submit search" class="absolute right-3 inline-flex items-center justify-center w-8 h-8 rounded-full text-deep-plum hover:bg-blush-muted transition-colors duration-state-change ease-state-change">
               <span class="material-symbols-outlined text-[20px]">search</span>
             </button>
           </form>
-        </div>
-
-        <!-- Right: Subtle "Owner Login" Button -->
-        <div class="shrink-0">
-          <!-- COMPONENT: button-with-icon -->
-          <button id="owner-login-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-transparent text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-soft-blush transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
-            <span data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Owner Login</span>
-          </button>
         </div>
       </div>
     </header>
@@ -179,24 +164,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <!-- Left Editorial Copy & Luxe Whoosh CTA -->
             <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
-              <span data-design-text-token="label-md" class="font-body text-label-md uppercase tracking-widest text-deep-plum border-b border-deep-plum pb-1">
+              <span class="font-body text-label-md uppercase tracking-widest text-deep-plum border-b border-deep-plum pb-1">
                 Curated Property Templates
               </span>
 
-              <!-- COMPONENT: typography-display -->
-              <h1 id="hero-headline" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-deep-plum text-balance">
+              <h1 id="hero-headline" class="font-display text-display-lg-mobile md:text-display-lg text-deep-plum text-balance">
                 Your Fantasy, Perfectly Designed
               </h1>
 
-              <!-- COMPONENT: typography-body -->
-              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-deep-plum max-w-prose text-pretty">
+              <p class="font-body text-body-lg text-deep-plum max-w-prose text-pretty">
                 Explore bespoke architectural and interior showcase templates crafted for studios, residences, private aviation, maritime escapes, and intimate heritage venues.
               </p>
 
               <div class="pt-gutter-xs flex items-center gap-gutter-md">
-                <!-- COMPONENT: button-primary -->
-                <button id="luxe-whoosh-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum font-body shadow-[0_12px_28px_-6px_rgba(74,21,59,0.28),inset_0_2px_0_rgba(255,255,255,0.9)] hover:bg-soft-blush hover:-translate-y-0.5 transition-all duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Luxe Whoosh ✨</span>
+                <button id="luxe-whoosh-btn" type="button" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum font-body shadow-[0_12px_28px_-6px_rgba(74,21,59,0.28),inset_0_2px_0_rgba(255,255,255,0.9)] hover:bg-soft-blush hover:-translate-y-0.5 transition-all duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
+                  <span class="font-body text-label-lg text-deep-plum">Luxe Whoosh ✨</span>
                 </button>
               </div>
             </div>
@@ -204,24 +186,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Right Framed Architectural / Interior Collage Aesthetic -->
             <div class="lg:col-span-6 relative">
               <div class="grid grid-cols-12 gap-gutter-md items-end">
-                <!-- Primary Framed Salon Print -->
                 <div class="col-span-8 bg-soft-blush border border-deep-plum rounded-md p-gutter-sm shadow-[0_12px_28px_-8px_rgba(74,21,59,0.16)]">
                   <div class="aspect-[4/3] rounded-sm overflow-hidden border border-plum-subtle">
                     <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXTwSCvel8ob9Iey6hOqArxq2IY4AnnnmXuCHEuzjX8N_FMzL2SYTp3iGOboLGuFC8AVWgKyOv43zyxZcKnFWzYkuK7-MjLk8tXIVncE8N8eBXKC-DBoeG2luCAY-X3LRr2BiTPml5Ui9cvSP6Zz5LucIY_V2h3_bXQEaN85MAn6E5kBfFOa1HTwOBGRJOQEadQRSy9wQEROnEmdrF_UPS787kEyugQHFPTBQzLAIYhYtrejWj6fwNFeZq" alt="Sunlit Parisian architectural salon with arched windows and travertine table" class="w-full h-full object-cover">
                   </div>
                   <div class="pt-gutter-sm px-1 flex items-center justify-between">
-                    <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">Atelier Salon</span>
-                    <span data-design-text-token="label-md" class="font-body text-label-md text-deep-plum">No. 01</span>
+                    <span class="font-body text-label-md uppercase text-deep-plum">Atelier Salon</span>
+                    <span class="font-body text-label-md text-deep-plum">No. 01</span>
                   </div>
                 </div>
 
-                <!-- Overlapping Secondary Framed Architectural Detail -->
                 <div class="col-span-4 -ml-6 mb-4 bg-blush-elevated border border-deep-plum rounded-md p-gutter-sm shadow-[0_16px_32px_-8px_rgba(74,21,59,0.22)]">
                   <div class="aspect-[3/4] rounded-sm overflow-hidden border border-plum-subtle">
                     <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaSXj3uJLxJGCtiEtF88cw-ZN3S3QjcEBY8rqu6vDohLvfXfD-YBgHIi9903o2raLMrsYknBOMV5iblsFTVXVS_PTb0ygQCj-jh3jdUk0lD7if3qq5CZLWOSxJLDiGPheCFJcAKlGBax3l_TK00pzWsvOJ1Xw5VMkULyxdUOk82e1mFxuzuGotnU3FTO-MeYbJFmgKx7YDeRK6WO-m3VUH6KXf-oWBN0Vu1np3OClGXNikz5VGor3AEBxpWYM" alt="Curved plaster staircase with brushed brass handrail and botanical arrangement" class="w-full h-full object-cover">
                   </div>
                   <div class="pt-gutter-sm px-1">
-                    <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">Sculptural Stair</span>
+                    <span class="font-body text-label-md uppercase text-deep-plum">Sculptural Stair</span>
                   </div>
                 </div>
               </div>
@@ -235,39 +215,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md pb-gutter-lg border-b border-plum-subtle">
           <!-- 8 Clickable Category Pills -->
           <div id="category-filter-row" role="group" aria-label="Property categories" class="flex flex-wrap items-center gap-gutter-sm">
-            <!-- COMPONENT: chip-filter -->
-            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-category="STUDIO" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">STUDIO</span>
+            <button data-category="STUDIO" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-label-md uppercase">STUDIO</span>
             </button>
-            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-category="2BH" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">2BH</span>
+            <button data-category="2BH" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-label-md uppercase">2BH</span>
             </button>
-            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-category="JET" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">JET</span>
+            <button data-category="JET" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-label-md uppercase">JET</span>
             </button>
-            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-category="YACHT" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">YACHT</span>
+            <button data-category="YACHT" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-label-md uppercase">YACHT</span>
             </button>
-            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-category="FARM" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">FARM</span>
+            <button data-category="FARM" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-label-md uppercase">FARM</span>
             </button>
-            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-category="CZECH GH HUT" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">CZECH GH HUT</span>
+            <button data-category="CZECH GH HUT" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-label-md uppercase">CZECH GH HUT</span>
             </button>
-            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-category="GARAGE" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">GARAGE</span>
+            <button data-category="GARAGE" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-label-md uppercase">GARAGE</span>
             </button>
-            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-category="CHAPEL" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">CHAPEL</span>
+            <button data-category="CHAPEL" aria-pressed="false" type="button" class="category-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-label-md uppercase">CHAPEL</span>
             </button>
           </div>
 
           <!-- Sort by Dropdown Menu -->
           <div class="shrink-0 flex items-center gap-gutter-sm">
-            <label for="sort-select" data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum whitespace-nowrap">Sort by</label>
+            <label for="sort-select" class="font-body text-label-lg text-deep-plum whitespace-nowrap">Sort by</label>
             <select id="sort-select" aria-label="Sort by" class="rounded-full bg-soft-blush text-deep-plum border border-deep-plum font-body text-label-lg pl-4 pr-9 py-2 focus:outline-none focus:ring-2 focus:ring-deep-plum cursor-pointer">
               <option value="newest">Newest</option>
-              <option value="popular">Popular</option>
+              <option value="oldest">Oldest</option>
               <option value="az">A–Z</option>
             </select>
           </div>
@@ -279,12 +258,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
         </div>
 
-        <!-- Empty State when no templates are listed -->
+        <!-- Empty / Loading State -->
         <div id="empty-state" class="py-section text-center bg-soft-blush border border-deep-plum rounded-md p-gutter-xl flex flex-col items-center gap-gutter-md">
-          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-plum">No Templates Currently Listed</p>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-deep-plum max-w-prose">New curated property templates are being prepared for the catalog. Explore our bespoke custom design service below.</p>
+          <p id="empty-state-title" class="font-headline text-headline-md text-deep-plum">Loading Curated Templates...</p>
+          <p id="empty-state-subtitle" class="font-body text-body-md text-deep-plum max-w-prose">Fetching the latest architectural and interior property designs.</p>
           <button id="reset-filters-btn" hidden type="button" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-soft-blush text-deep-plum border border-deep-plum font-body hover:bg-blush-muted transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Show All Templates</span>
+            <span class="font-body text-label-lg text-deep-plum">Show All Templates</span>
           </button>
         </div>
       </section>
@@ -293,49 +272,54 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section aria-labelledby="custom-callout-heading" class="max-w-[1280px] mx-auto px-page-margin pb-section">
         <div class="bg-soft-blush border border-deep-plum rounded-md p-gutter-xl shadow-[0_12px_28px_-8px_rgba(74,21,59,0.14)] flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
           <div class="flex flex-col gap-gutter-sm max-w-3xl">
-            <h2 id="custom-callout-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-plum text-balance">
+            <h2 id="custom-callout-heading" class="font-headline text-headline-md text-deep-plum text-balance">
               Why Settle for Ready-Made When You Can Have Something Made Just for You?
             </h2>
-            <p data-design-text-token="body-lg" class="font-body text-body-lg text-deep-plum text-pretty">
+            <p class="font-body text-body-lg text-deep-plum text-pretty">
               Create Your Dream Home, Yacht, Jet, Farm, Czech GH Hut, Garage or Chapel With Our Exclusive Custom Designs.
             </p>
           </div>
           <div class="shrink-0">
             <button id="open-custom-design-btn" type="button" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-hot-pink text-logo-black border border-logo-black font-body shadow-[0_10px_24px_-6px_rgba(74,21,59,0.28)] hover:opacity-90 hover:-translate-y-0.5 transition-all duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <span data-design-text-token="label-lg" class="font-body text-label-lg font-bold text-logo-black">Request Custom Design</span>
+              <span class="font-body text-label-lg font-bold text-logo-black">Request Custom Design</span>
             </button>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Luxe Whoosh ✨ Newest Additions Showcase Modal -->
-    <div id="luxe-modal" hidden role="dialog" aria-modal="true" aria-labelledby="luxe-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-deep-plum/30">
-      <div class="w-full max-w-4xl bg-soft-pinkish-beige border border-deep-plum rounded-lg p-gutter-xl shadow-[0_24px_48px_-12px_rgba(74,21,59,0.35)]">
+    <!-- Luxe Whoosh Showcase Modal -->
+    <div id="luxe-modal" hidden role="dialog" aria-modal="true" aria-labelledby="luxe-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md md:p-gutter-lg bg-deep-plum/40 backdrop-blur-xs overflow-y-auto">
+      <div class="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-soft-pinkish-beige border border-deep-plum rounded-lg p-gutter-lg md:p-gutter-xl shadow-[0_24px_48px_-12px_rgba(74,21,59,0.35)]">
         <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-plum-subtle">
           <div>
-            <span data-design-text-token="label-md" class="font-body text-label-md uppercase tracking-widest text-deep-plum">Newest Additions</span>
-            <h2 id="luxe-modal-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-plum">Luxe Whoosh ✨ Showcase</h2>
+            <span class="font-body text-label-md uppercase tracking-widest text-deep-plum">Exclusive Collection</span>
+            <h2 id="luxe-modal-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-plum">Luxe Whoosh ✨ Showcase</h2>
           </div>
           <button data-close-modal="luxe-modal" type="button" aria-label="Close showcase" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-soft-blush text-deep-plum border border-deep-plum hover:bg-blush-muted transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-[20px]">close</span>
           </button>
         </div>
 
-        <div class="pt-gutter-lg text-center bg-soft-blush border border-deep-plum rounded-md p-gutter-xl mt-gutter-lg">
-          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-plum">No New Additions Yet</p>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-deep-plum mt-gutter-xs">New seasonal property templates will appear here once published.</p>
+        <div id="luxe-grid" class="pt-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg"></div>
+
+        <div id="luxe-empty" hidden class="text-center bg-soft-blush border border-deep-plum rounded-md p-gutter-xl mt-gutter-lg">
+          <p class="font-headline text-headline-md text-deep-plum">No Luxe Whoosh Additions Yet</p>
+          <p class="font-body text-body-md text-deep-plum mt-gutter-xs">Featured Luxe Whoosh property templates will appear here once published.</p>
         </div>
       </div>
     </div>
 
     <!-- Template Preview Modal -->
-    <div id="preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-deep-plum/30">
-      <div class="w-full max-w-2xl bg-soft-blush border border-deep-plum rounded-lg p-gutter-xl shadow-[0_24px_48px_-12px_rgba(74,21,59,0.35)]">
+    <div id="preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md md:p-gutter-lg bg-deep-plum/40 backdrop-blur-xs overflow-y-auto">
+      <div class="w-full max-w-2xl bg-soft-blush border border-deep-plum rounded-lg p-gutter-lg md:p-gutter-xl shadow-[0_24px_48px_-12px_rgba(74,21,59,0.35)]">
         <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-plum-subtle">
           <div class="flex flex-col gap-1">
-            <span id="preview-modal-category" data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">STUDIO</span>
-            <h2 id="preview-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-plum">Template Title</h2>
+            <div class="flex items-center gap-2">
+              <span id="preview-modal-category" class="font-body text-label-md uppercase text-deep-plum">STUDIO</span>
+              <span id="preview-modal-luxe-badge" hidden class="px-2.5 py-0.5 rounded-full bg-deep-plum text-soft-blush font-body text-label-sm uppercase">Luxe Whoosh ✨</span>
+            </div>
+            <h2 id="preview-modal-title" class="font-headline text-headline-md text-deep-plum">Template Title</h2>
           </div>
           <button data-close-modal="preview-modal" type="button" aria-label="Close preview" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum hover:bg-blush-muted transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-[20px]">close</span>
@@ -343,1082 +327,338 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="pt-gutter-lg flex flex-col gap-gutter-md">
           <div class="aspect-[4/3] rounded overflow-hidden border border-deep-plum bg-blush-muted">
-            <img id="preview-modal-image" src="https://lh3.googleusercontent.com/aida/ALJJyrD67wULncOXfrtdHLM9IL4HCX-UuTPlkOGwyImjB7ogXlRRjwktUeLn9igdPcGK-DQrKd2rgCE5KL_ZVqE6C9JIzxS0aIV_wvi5clOPYBnnUEHg_2b900souEpWpncJgnFGDi7H8AlaejVGth5XkaUHii3jM782H6OzQali_Zg9z08_qLRqthB1Wa7i_ofNLkQrX4sWWGzmO9rb6PsqQZsj2c7HY1G34uJmhvwo2lAqR1VbcGc" alt class="w-full h-full object-cover">
+            <img id="preview-modal-image" src="" alt="Template Preview" class="w-full h-full object-cover">
           </div>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-deep-plum">
-            Full-bleed architectural showcase layout with curated editorial typography, balanced room-by-room gallery framing, and high-resolution spatial storytelling.
-          </p>
+          <p id="preview-modal-description" class="font-body text-body-lg text-deep-plum leading-relaxed"></p>
         </div>
       </div>
     </div>
 
-    <!-- Owner Login Modal -->
-    <div id="owner-login-modal" hidden role="dialog" aria-modal="true" aria-labelledby="owner-login-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-deep-plum/30">
-      <div class="w-full max-w-md bg-soft-blush border border-deep-plum rounded-lg p-gutter-xl shadow-[0_24px_48px_-12px_rgba(74,21,59,0.35)]">
+    <!-- Custom Design Request Modal (Private Formspree Submission) -->
+    <div id="custom-design-modal" hidden role="dialog" aria-modal="true" aria-labelledby="custom-design-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md md:p-gutter-lg bg-deep-plum/40 backdrop-blur-xs overflow-y-auto">
+      <div class="w-full max-w-lg bg-soft-blush border border-deep-plum rounded-lg p-gutter-lg md:p-gutter-xl shadow-[0_24px_48px_-12px_rgba(74,21,59,0.35)]">
         <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-plum-subtle">
           <div>
-            <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">Admin Access</span>
-            <h2 id="owner-login-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-plum">Owner Login</h2>
+            <span class="font-body text-label-md uppercase tracking-widest text-deep-plum">Bespoke Commission</span>
+            <h2 id="custom-design-title" class="font-headline text-headline-md text-deep-plum">Request Custom Design</h2>
           </div>
-          <button data-close-modal="owner-login-modal" type="button" aria-label="Close login dialog" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum hover:bg-blush-muted transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-[20px]">close</span>
-          </button>
-        </div>
-        <form id="owner-login-form" class="pt-gutter-lg flex flex-col gap-gutter-md">
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="owner-id" data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Owner ID</label>
-            <input id="owner-id" type="text" required autocomplete="off" placeholder class="rounded-full bg-blush-elevated text-deep-plum placeholder:text-plum-tint border border-deep-plum px-4 py-2.5 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-deep-plum">
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="owner-passcode" data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Password</label>
-            <input id="owner-passcode" type="password" required placeholder="Enter password" class="rounded-full bg-blush-elevated text-deep-plum placeholder:text-plum-tint border border-deep-plum px-4 py-2.5 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-deep-plum">
-          </div>
-          <p id="owner-login-error" hidden data-design-text-token="body-md" class="font-body text-body-md text-deep-plum bg-blush-muted border border-deep-plum rounded-md px-4 py-2">
-            Invalid Owner ID or password. Please try again.
-          </p>
-          <button type="submit" class="mt-2 inline-flex items-center justify-center px-6 py-3 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum font-body shadow-[0_8px_20px_-4px_rgba(74,21,59,0.22)] hover:bg-blush-muted transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Sign In to Atelier</span>
-          </button>
-        </form>
-      </div>
-    </div>
-
-    <!-- Custom Design Request Modal (Theme First, Then Custom Request) -->
-    <div id="custom-design-modal" hidden role="dialog" aria-modal="true" aria-labelledby="custom-design-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-deep-plum/30">
-      <div class="w-full max-w-lg bg-soft-blush border border-deep-plum rounded-lg p-gutter-xl shadow-[0_24px_48px_-12px_rgba(74,21,59,0.35)]">
-        <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-plum-subtle">
-          <div>
-            <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">Exclusive Commission</span>
-            <h2 id="custom-design-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-plum">Design Your Dream Property</h2>
-          </div>
-          <button data-close-modal="custom-design-modal" type="button" aria-label="Close custom design dialog" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum hover:bg-blush-muted transition-colors duration-state-change ease-state-change">
+          <button data-close-modal="custom-design-modal" type="button" aria-label="Close custom design form" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum hover:bg-blush-muted transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-[20px]">close</span>
           </button>
         </div>
 
         <form id="custom-design-form" class="pt-gutter-lg flex flex-col gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
-            <label for="custom-theme-input" data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">1. Write Your Theme First</label>
-            <input id="custom-theme-input" type="text" required placeholder="e.g., Parisian Rococo Blush, Nordic Timber, Gilded Riviera..." class="rounded-full bg-blush-elevated text-deep-plum placeholder:text-plum-tint border border-deep-plum px-4 py-2.5 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-deep-plum">
+            <label for="client-name" class="font-body text-label-lg text-deep-plum">Your Name / In-Game ID</label>
+            <input id="client-name" name="name" type="text" required placeholder="e.g., Aria / MNF_Aria99" class="rounded-full bg-blush-elevated text-deep-plum placeholder:text-plum-tint border border-deep-plum px-4 py-2.5 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-deep-plum">
           </div>
-
-          <div id="custom-brief-group" class="flex flex-col gap-gutter-xs opacity-60 transition-opacity duration-state-change ease-state-change">
-            <label for="custom-brief-input" data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">2. Write What You Want Designed</label>
-            <textarea id="custom-brief-input" rows="4" required disabled placeholder="Enter your theme above first to describe your dream Home, Yacht, Jet, Farm, Czech GH Hut, Garage, or Chapel..." class="rounded-md bg-blush-elevated text-deep-plum placeholder:text-plum-tint border border-deep-plum px-4 py-3 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-deep-plum disabled:cursor-not-allowed"></textarea>
-            <span id="theme-first-hint" data-design-text-token="body-md" class="font-body text-body-md text-plum-tint">Write your theme above first to unlock your custom brief.</span>
-          </div>
-
-          <div id="custom-design-success" hidden class="bg-blush-elevated border border-deep-plum rounded-md p-gutter-md">
-            <p data-design-text-token="body-md" class="font-body text-body-md text-deep-plum">
-              Your bespoke theme and custom brief have been received by the FKB Atelier studio.
-            </p>
-          </div>
-
-          <button id="submit-custom-design-btn" type="submit" disabled class="mt-2 inline-flex items-center justify-center px-8 py-3 rounded-full bg-hot-pink text-logo-black border border-logo-black font-body shadow-[0_8px_20px_-4px_rgba(74,21,59,0.22)] hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg" class="font-body text-label-lg font-bold text-logo-black">Submit Custom Request</span>
-          </button>
-        </form>
-      </div>
-    </div>
-
-  </div>
-
-  <script>
-    (function () {
-      var activeCategory = null;
-      var searchInput = document.getElementById('search-input-01');
-      var searchForm = document.getElementById('catalog-search-form');
-      var sortSelect = document.getElementById('sort-select');
-      var grid = document.getElementById('catalog-grid');
-      var emptyState = document.getElementById('empty-state');
-      var resetBtn = document.getElementById('reset-filters-btn');
-      var pills = Array.prototype.slice.call(document.querySelectorAll('.category-pill'));
-      var cards = Array.prototype.slice.call(document.querySelectorAll('.template-card'));
-
-      function applyFilterAndSort() {
-        var query = (searchInput.value || '').trim().toLowerCase();
-        var sortMode = sortSelect.value;
-
-        var visibleCards = cards.filter(function (card) {
-          var cat = card.getAttribute('data-category');
-          var title = (card.getAttribute('data-title') || '').toLowerCase();
-          var matchesCat = !activeCategory || cat === activeCategory;
-          var matchesSearch = !query || title.indexOf(query) !== -1 || cat.toLowerCase().indexOf(query) !== -1;
-          return matchesCat && matchesSearch;
-        });
-
-        visibleCards.sort(function (a, b) {
-          if (sortMode === 'az') {
-            return (a.getAttribute('data-title') || '').trim().localeCompare((b.getAttribute('data-title') || '').trim());
-          }
-          if (sortMode === 'popular') {
-            return Number(b.getAttribute('data-popular')) - Number(a.getAttribute('data-popular'));
-          }
-          return Number(b.getAttribute('data-newest')) - Number(a.getAttribute('data-newest'));
-        });
-
-        cards.forEach(function (card) {
-          card.hidden = true;
-        });
-        visibleCards.forEach(function (card) {
-          card.hidden = false;
-          grid.appendChild(card);
-        });
-
-        emptyState.hidden = visibleCards.length > 0;
-      }
-
-      pills.forEach(function (pill) {
-        pill.addEventListener('click', function () {
-          var cat = pill.getAttribute('data-category');
-          activeCategory = activeCategory === cat ? null : cat;
-
-          pills.forEach(function (p) {
-            var isSelected = p.getAttribute('data-category') === activeCategory;
-            p.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-            if (isSelected) {
-              p.classList.remove('bg-soft-blush', 'border-plum-subtle');
-              p.classList.add('bg-blush-muted', 'border-deep-plum', 'shadow-[0_4px_12px_-2px_rgba(74,21,59,0.18)]');
-            } else {
-              p.classList.add('bg-soft-blush', 'border-plum-subtle');
-              p.classList.remove('bg-blush-muted', 'border-deep-plum', 'shadow-[0_4px_12px_-2px_rgba(74,21,59,0.18)]');
-            }
-          });
-          applyFilterAndSort();
-        });
-      });
-
-      searchInput.addEventListener('input', applyFilterAndSort);
-      searchForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        applyFilterAndSort();
-      });
-      sortSelect.addEventListener('change', applyFilterAndSort);
-
-      if (resetBtn) {
-        resetBtn.addEventListener('click', function () {
-          activeCategory = null;
-          searchInput.value = '';
-          pills.forEach(function (p) {
-            p.setAttribute('aria-pressed', 'false');
-            p.classList.add('bg-soft-blush', 'border-plum-subtle');
-            p.classList.remove('bg-blush-muted', 'border-deep-plum', 'shadow-[0_4px_12px_-2px_rgba(74,21,59,0.18)]');
-          });
-          applyFilterAndSort();
-        });
-      }
-
-      function openModal(id) {
-        var el = document.getElementById(id);
-        if (el) el.hidden = false;
-      }
-      function closeModal(id) {
-        var el = document.getElementById(id);
-        if (el) el.hidden = true;
-      }
-
-      document.getElementById('luxe-whoosh-btn').addEventListener('click', function () {
-        openModal('luxe-modal');
-      });
-      document.getElementById('owner-login-btn').addEventListener('click', function () {
-        document.getElementById('owner-id').value = '';
-        document.getElementById('owner-passcode').value = '';
-        document.getElementById('owner-login-error').hidden = true;
-        openModal('owner-login-modal');
-      });
-
-      var customThemeInput = document.getElementById('custom-theme-input');
-      var customBriefInput = document.getElementById('custom-brief-input');
-      var customBriefGroup = document.getElementById('custom-brief-group');
-      var themeFirstHint = document.getElementById('theme-first-hint');
-      var submitCustomBtn = document.getElementById('submit-custom-design-btn');
-      var customSuccess = document.getElementById('custom-design-success');
-
-      document.getElementById('open-custom-design-btn').addEventListener('click', function () {
-        customSuccess.hidden = true;
-        openModal('custom-design-modal');
-        customThemeInput.focus();
-      });
-
-      customThemeInput.addEventListener('input', function () {
-        var hasTheme = customThemeInput.value.trim().length > 0;
-        customBriefInput.disabled = !hasTheme;
-        submitCustomBtn.disabled = !hasTheme;
-        if (hasTheme) {
-          customBriefGroup.classList.remove('opacity-60');
-          themeFirstHint.hidden = true;
-        } else {
-          customBriefGroup.classList.add('opacity-60');
-          themeFirstHint.hidden = false;
-        }
-      });
-
-      document.getElementById('custom-design-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        customSuccess.hidden = false;
-        customThemeInput.value = '';
-        customBriefInput.value = '';
-        customBriefInput.disabled = true;
-        submitCustomBtn.disabled = true;
-        customBriefGroup.classList.add('opacity-60');
-        themeFirstHint.hidden = false;
-      });
-
-      document.querySelectorAll('.preview-trigger').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var card = btn.closest('.template-card');
-          var title = card.getAttribute('data-title').trim();
-          var cat = card.getAttribute('data-category');
-          var img = card.querySelector('img');
-          document.getElementById('preview-modal-title').textContent = title;
-          document.getElementById('preview-modal-category').textContent = cat;
-          document.getElementById('preview-modal-image').src = img.getAttribute('src');
-          document.getElementById('preview-modal-image').alt = img.getAttribute('alt');
-          openModal('preview-modal');
-        });
-      });
-
-      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          closeModal(btn.getAttribute('data-close-modal'));
-        });
-      });
-
-      document.getElementById('owner-login-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var ownerId = (document.getElementById('owner-id').value || '').trim();
-        var ownerPass = document.getElementById('owner-passcode').value || '';
-        var errorEl = document.getElementById('owner-login-error');
-
-        if (ownerId === '-FKB designs' && ownerPass === 'falkynie@040708') {
-          errorEl.hidden = true;
-          closeModal('owner-login-modal');
-          window.location.href = '../admin-editor/AdminTemplateEditor.html';
-        } else {
-          errorEl.hidden = false;
-        }
-      });
-    })();
-  </script>
-
-
-</body></html>
-
-<!-- FKB Admin Template Editor -->
-<!DOCTYPE html><html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FKB Atelier — Admin Template Editor</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'deep-plum': '#4A153B',
-        'soft-pinkish-beige': '#F5E6E4',
-        'soft-blush': '#FDF4F3',
-        'blush-elevated': '#FFF9F8',
-        'blush-muted': '#EAD7D5',
-        'plum-tint': '#6C3259',
-        'plum-subtle': '#D4C2CA',
-        'logo-black': '#000000',
-        'hot-pink': '#FF1493',
-        'light-primary': '#4A153B',
-        'light-on-primary': '#FDF4F3',
-        'light-secondary': '#FDF4F3',
-        'light-on-secondary': '#4A153B',
-        'light-surface': '#F5E6E4',
-        'light-on-surface': '#4A153B',
-        'light-surface-container': '#FDF4F3',
-        'light-on-surface-container': '#4A153B',
-        'light-surface-container-high': '#FFF9F8',
-        'light-on-surface-container-high': '#4A153B',
-        'light-outline': '#4A153B',
-        'light-outline-variant': '#D4C2CA',
-      },
-      borderRadius: {
-        'none': '0px',
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '32px',
-      },
-      fontFamily: {
-        'display': ['"Playfair Display"', 'sans-serif'],
-        'headline': ['"Playfair Display"', 'sans-serif'],
-        'title': ['"Playfair Display"', 'sans-serif'],
-        'body': ['"Raleway"', 'sans-serif'],
-        'label': ['"Raleway"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '240ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-  </style>
-</head>
-<body class="bg-soft-pinkish-beige text-deep-plum font-body antialiased selection:bg-blush-muted selection:text-deep-plum">
-  <div class="relative min-h-[1024px] overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
-
-    <!-- Subtle Low-Opacity Botanical Floral Watermark Texture -->
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 opacity-[0.06] text-deep-plum">
-      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="botanical-floral-watermark" width="320" height="320" patternUnits="userSpaceOnUse">
-            <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M80 280 C82 220, 108 175, 130 120 C145 82, 140 50, 148 28"></path>
-              <path d="M108 175 C80 162, 56 144, 42 122 C65 122, 88 138, 108 175 Z"></path>
-              <path d="M126 132 C154 118, 180 108, 198 86 C176 82, 150 98, 126 132 Z"></path>
-              <path d="M92 228 C64 218, 44 202, 32 184 C54 184, 74 200, 92 228 Z"></path>
-              <circle cx="148" cy="28" r="10"></circle>
-              <path d="M148 10 C158 10, 166 18, 166 28 C166 38, 158 46, 148 46 C138 46, 130 38, 130 28 C130 18, 138 10, 148 10 Z"></path>
-              <path d="M148 4 C164 4, 174 16, 172 30 C170 42, 160 52, 148 52 C136 52, 126 42, 124 30 C122 16, 132 4, 148 4 Z"></path>
-              <path d="M248 296 C252 246, 232 210, 218 170"></path>
-              <path d="M242 238 C264 228, 282 214, 294 196 C274 196, 256 212, 242 238 Z"></path>
-              <path d="M228 198 C206 188, 190 174, 178 158 C196 158, 214 172, 228 198 Z"></path>
-              <circle cx="218" cy="170" r="7"></circle>
-              <path d="M218 156 C226 156, 232 162, 232 170 C232 178, 226 184, 218 184 C210 184, 204 178, 204 170 C204 162, 210 156, 218 156 Z"></path>
-              <path d="M46 58 C54 50, 64 52, 66 60 C58 64, 50 64, 46 58 Z"></path>
-              <path d="M276 74 C284 66, 294 68, 296 76 C288 80, 280 80, 276 74 Z"></path>
-            </g>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#botanical-floral-watermark)"></rect>
-      </svg>
-    </div>
-
-    <!-- Contextual Admin Header -->
-    <header class="relative z-20 border-b border-deep-plum bg-soft-pinkish-beige/90">
-      <div class="max-w-[1280px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
-        <!-- Left: Sharp Black Square FKB Logo + Back to Catalog -->
-        <div class="flex items-center gap-gutter-md">
-          <a href="../fkb-catalog/FKBPropertyCatalog.html" aria-label="FKB Atelier Catalog" class="shrink-0 flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-            <div class="w-12 h-12 bg-logo-black rounded-none flex items-center justify-center shadow-[0_4px_12px_rgba(74,21,59,0.16)]">
-              <span class="font-body text-title-md font-bold tracking-wider text-hot-pink select-none">FKB</span>
-            </div>
-          </a>
-          <a href="../fkb-catalog/FKBPropertyCatalog.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-deep-plum hover:bg-blush-muted transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
-            <span data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Back to Catalog</span>
-          </a>
-        </div>
-
-        <!-- Center: Search Templates -->
-        <div class="flex-1 max-w-md">
-          <!-- COMPONENT: searchbar-standard -->
-          <form id="admin-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full">
-            <input id="admin-search-input" type="search" aria-label="Filter admin templates" placeholder="Find template to edit or reorder..." class="w-full pl-5 pr-11 py-2.5 rounded-full bg-soft-blush text-deep-plum placeholder:text-plum-tint border border-deep-plum font-body text-body-md focus:outline-none focus:ring-2 focus:ring-deep-plum">
-            <button type="submit" aria-label="Submit search" class="absolute right-3 inline-flex items-center justify-center w-8 h-8 rounded-full text-deep-plum hover:bg-blush-muted transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-[20px]">search</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Right: Add Template Primary Action -->
-        <div class="shrink-0">
-          <!-- COMPONENT: button-primary -->
-          <button id="add-template-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum font-body shadow-[0_12px_28px_-6px_rgba(74,21,59,0.28),inset_0_2px_0_rgba(255,255,255,0.9)] hover:bg-soft-blush hover:-translate-y-0.5 transition-all duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
-            <span data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Add Template</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 max-w-[1280px] mx-auto px-page-margin py-gutter-xl">
-      <!-- Page Title & Summary -->
-      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-plum-subtle">
-        <div class="flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-md" class="font-body text-label-md uppercase tracking-widest text-deep-plum">Owner Workspace</span>
-          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-plum">Admin Template Editor</h1>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-deep-plum">
-            Add new property templates, reorder catalog display priority, update details, or remove retired listings.
-          </p>
-        </div>
-        <div class="flex items-center gap-gutter-sm bg-soft-blush border border-deep-plum rounded-full px-4 py-2">
-          <span class="material-symbols-outlined text-[18px] text-deep-plum" aria-hidden="true">layers</span>
-          <span id="template-count-label" data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum tabular-nums">9 Templates</span>
-        </div>
-      </section>
-
-      <!-- Category Filter Pills -->
-      <section aria-label="Filter by category" class="py-gutter-lg flex flex-wrap items-center gap-gutter-sm">
-        <button data-admin-category="ALL" aria-pressed="true" type="button" class="admin-cat-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-blush-muted text-deep-plum border border-deep-plum shadow-[0_4px_12px_-2px_rgba(74,21,59,0.18)] transition-colors duration-state-change ease-state-change">
-          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">ALL</span>
-        </button>
-        <button data-admin-category="STUDIO" aria-pressed="false" type="button" class="admin-cat-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
-          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">STUDIO</span>
-        </button>
-        <button data-admin-category="2BH" aria-pressed="false" type="button" class="admin-cat-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
-          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">2BH</span>
-        </button>
-        <button data-admin-category="JET" aria-pressed="false" type="button" class="admin-cat-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
-          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">JET</span>
-        </button>
-        <button data-admin-category="YACHT" aria-pressed="false" type="button" class="admin-cat-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
-          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">YACHT</span>
-        </button>
-        <button data-admin-category="FARM" aria-pressed="false" type="button" class="admin-cat-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
-          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">FARM</span>
-        </button>
-        <button data-admin-category="CZECH GH HUT" aria-pressed="false" type="button" class="admin-cat-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
-          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">CZECH GH HUT</span>
-        </button>
-        <button data-admin-category="GARAGE" aria-pressed="false" type="button" class="admin-cat-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
-          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">GARAGE</span>
-        </button>
-        <button data-admin-category="CHAPEL" aria-pressed="false" type="button" class="admin-cat-pill inline-flex items-center justify-center px-4 py-2 rounded-full bg-soft-blush text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-elevated transition-colors duration-state-change ease-state-change">
-          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">CHAPEL</span>
-        </button>
-      </section>
-
-      <!-- Status Notification Banner (for Undo / Saved feedback) -->
-      <div id="status-banner" hidden class="mb-gutter-md flex items-center justify-between gap-gutter-md bg-blush-elevated border border-deep-plum rounded-md px-gutter-md py-gutter-sm">
-        <span id="status-banner-text" data-design-text-token="body-md" class="font-body text-body-md text-deep-plum">Template updated.</span>
-        <div class="flex items-center gap-gutter-sm">
-          <button id="undo-remove-btn" hidden type="button" class="px-3 py-1 rounded-full bg-soft-blush text-deep-plum border border-deep-plum font-body text-label-md hover:bg-blush-muted">Undo</button>
-          <button id="dismiss-banner-btn" type="button" aria-label="Dismiss message" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-deep-plum hover:bg-blush-muted">
-            <span class="material-symbols-outlined text-[18px]">close</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Editable Template Rows -->
-      <section aria-label="Manage templates list" class="flex flex-col gap-gutter-md pb-section">
-        <div id="admin-template-list" class="flex flex-col gap-gutter-md">
-          <!-- Rows populated by script on load + pre-rendered fallback -->
-        </div>
-
-        <div id="admin-empty-state" hidden class="py-section text-center bg-soft-blush border border-deep-plum rounded-md p-gutter-xl flex flex-col items-center gap-gutter-md">
-          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-plum">No templates match this filter</p>
-          <button id="admin-reset-btn" type="button" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum font-body hover:bg-blush-muted">
-            <span data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Show All Templates</span>
-          </button>
-        </div>
-      </section>
-    </main>
-
-    <!-- Add / Edit Template Modal -->
-    <div id="editor-modal" hidden role="dialog" aria-modal="true" aria-labelledby="editor-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-deep-plum/30">
-      <div class="w-full max-w-lg bg-soft-blush border border-deep-plum rounded-lg p-gutter-xl shadow-[0_24px_48px_-12px_rgba(74,21,59,0.35)]">
-        <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-plum-subtle">
-          <div>
-            <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">Template Details</span>
-            <h2 id="editor-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-plum">Edit Property Template</h2>
-          </div>
-          <button id="close-editor-modal" type="button" aria-label="Close editor dialog" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum hover:bg-blush-muted transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-[20px]">close</span>
-          </button>
-        </div>
-
-        <form id="editor-form" class="pt-gutter-lg flex flex-col gap-gutter-md">
-          <input type="hidden" id="edit-template-id" value>
 
           <div class="flex flex-col gap-gutter-xs">
-            <label for="edit-title" data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Template Title</label>
-            <input id="edit-title" type="text" required placeholder="e.g., Montmartre Sunlit Loft" class="rounded-full bg-blush-elevated text-deep-plum placeholder:text-plum-tint border border-deep-plum px-4 py-2.5 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-deep-plum">
+            <label for="client-category" class="font-body text-label-lg text-deep-plum">Property Category</label>
+            <select id="client-category" name="category" required class="rounded-full bg-blush-elevated text-deep-plum border border-deep-plum px-4 py-2.5 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-deep-plum cursor-pointer">
+              <option value="STUDIO">STUDIO</option>
+              <option value="2BH">2BH</option>
+              <option value="JET">JET</option>
+              <option value="YACHT">YACHT</option>
+              <option value="FARM">FARM</option>
+              <option value="CZECH GH HUT">CZECH GH HUT</option>
+              <option value="GARAGE">GARAGE</option>
+              <option value="CHAPEL">CHAPEL</option>
+            </select>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <label for="edit-category" data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Category</label>
-              <select id="edit-category" class="rounded-full bg-blush-elevated text-deep-plum border border-deep-plum px-4 py-2.5 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-deep-plum">
-                <option value="STUDIO">STUDIO</option>
-                <option value="2BH">2BH</option>
-                <option value="JET">JET</option>
-                <option value="YACHT">YACHT</option>
-                <option value="FARM">FARM</option>
-                <option value="CZECH GH HUT">CZECH GH HUT</option>
-                <option value="GARAGE">GARAGE</option>
-                <option value="CHAPEL">CHAPEL</option>
-              </select>
-            </div>
-
-            <div class="flex flex-col gap-gutter-xs">
-              <label for="edit-image" data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Preview Artwork</label>
-              <select id="edit-image" class="rounded-full bg-blush-elevated text-deep-plum border border-deep-plum px-4 py-2.5 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-deep-plum">
-                <option value="../../images/tpl_studio.jpg">Parisian Studio</option>
-                <option value="../../images/tpl_2bh.jpg">2BH Residence</option>
-                <option value="../../images/tpl_jet.jpg">Private Jet Suite</option>
-                <option value="../../images/tpl_yacht.jpg">Superyacht Deck</option>
-                <option value="../../images/tpl_farm.jpg">Provence Farmhouse</option>
-                <option value="../../images/tpl_czech_hut.jpg">Czech Garden Hut</option>
-                <option value="../../images/tpl_garage.jpg">Collector Garage</option>
-                <option value="../../images/tpl_chapel.jpg">Stone Chapel</option>
-                <option value="../../images/tpl_studio_penthouse.jpg">Conservatory Studio</option>
-              </select>
-            </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="client-vision" class="font-body text-label-lg text-deep-plum">Describe Your Dream Design</label>
+            <textarea id="client-vision" name="vision" rows="4" required placeholder="Share your preferred theme, colors, mood, or specific features..." class="rounded-md bg-blush-elevated text-deep-plum placeholder:text-plum-tint border border-deep-plum p-4 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-deep-plum"></textarea>
           </div>
 
-          <label class="flex items-center gap-gutter-sm pt-gutter-xs cursor-pointer">
-            <input id="edit-featured" type="checkbox" class="w-4 h-4 rounded-sm border-deep-plum text-deep-plum focus:ring-deep-plum bg-blush-elevated">
-            <span data-design-text-token="body-md" class="font-body text-body-md text-deep-plum">Feature in Luxe Whoosh ✨ Newest Additions</span>
-          </label>
+          <p id="form-status" hidden class="font-body text-body-md font-semibold text-deep-plum text-center"></p>
 
-          <div class="pt-gutter-md flex items-center justify-end gap-gutter-sm border-t border-plum-subtle">
-            <button id="cancel-editor-btn" type="button" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-transparent text-deep-plum border border-deep-plum font-body hover:bg-blush-muted transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Cancel</span>
-            </button>
-            <button type="submit" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum font-body shadow-[0_8px_20px_-4px_rgba(74,21,59,0.22)] hover:bg-blush-muted transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Save Template</span>
-            </button>
-          </div>
+          <button id="submit-request-btn" type="submit" class="mt-gutter-xs inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-hot-pink text-logo-black border border-logo-black font-body shadow-[0_8px_20px_-6px_rgba(74,21,59,0.28)] hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">send</span>
+            <span class="font-body text-label-lg font-bold text-logo-black">Submit Custom Request</span>
+          </button>
         </form>
       </div>
     </div>
 
   </div>
 
-  <script data-stitch-original-script="d8a5598095e2b586===../../images/tpl_studio.jpg">
-    (function () {
-      var templates = [];
-
-      var activeCategory = 'ALL';
-      var lastRemoved = null;
-
-      var listEl = document.getElementById('admin-template-list');
-      var countLabel = document.getElementById('template-count-label');
-      var emptyState = document.getElementById('admin-empty-state');
-      var searchInput = document.getElementById('admin-search-input');
-      var statusBanner = document.getElementById('status-banner');
-      var statusBannerText = document.getElementById('status-banner-text');
-      var undoRemoveBtn = document.getElementById('undo-remove-btn');
-
-      function showBanner(message, canUndo) {
-        statusBannerText.textContent = message;
-        undoRemoveBtn.hidden = !canUndo;
-        statusBanner.hidden = false;
-      }
-
-      function renderList() {
-        var query = (searchInput.value || '').trim().toLowerCase();
-        countLabel.textContent = templates.length + (templates.length === 1 ? ' Template' : ' Templates');
-
-        var filtered = templates.filter(function (item) {
-          var matchesCat = activeCategory === 'ALL' || item.category === activeCategory;
-          var matchesSearch = !query || item.title.toLowerCase().indexOf(query) !== -1 || item.category.toLowerCase().indexOf(query) !== -1;
-          return matchesCat && matchesSearch;
-        });
-
-        listEl.innerHTML = '';
-        emptyState.hidden = filtered.length > 0;
-
-        filtered.forEach(function (item) {
-          var globalIndex = templates.findIndex(function (t) { return t.id === item.id; });
-          var orderNum = String(globalIndex + 1).padStart(2, '0');
-
-          var row = document.createElement('article');
-          row.className = 'flex flex-col md:flex-row md:items-center justify-between gap-gutter-md bg-soft-blush border border-deep-plum rounded-md p-gutter-md';
-
-          row.innerHTML =
-            '<div class="flex items-center gap-gutter-md">' +
-              '<div class="flex flex-col items-center gap-1 shrink-0">' +
-                '<button type="button" data-move-up="' + item.id + '" aria-label="Move ' + item.title + ' up" ' + (globalIndex === 0 ? 'disabled' : '') + ' class="w-7 h-7 inline-flex items-center justify-center rounded-full border border-plum-subtle bg-blush-elevated text-deep-plum hover:border-deep-plum disabled:opacity-40 disabled:cursor-not-allowed">' +
-                  '<span class="material-symbols-outlined text-[16px]">arrow_upward</span>' +
-                '</button>' +
-                '<span data-design-text-token="label-md" class="font-body text-label-md text-deep-plum tabular-nums">#' + orderNum + '</span>' +
-                '<button type="button" data-move-down="' + item.id + '" aria-label="Move ' + item.title + ' down" ' + (globalIndex === templates.length - 1 ? 'disabled' : '') + ' class="w-7 h-7 inline-flex items-center justify-center rounded-full border border-plum-subtle bg-blush-elevated text-deep-plum hover:border-deep-plum disabled:opacity-40 disabled:cursor-not-allowed">' +
-                  '<span class="material-symbols-outlined text-[16px]">arrow_downward</span>' +
-                '</button>' +
-              '</div>' +
-              '<div class="w-28 aspect-[4/3] rounded-sm overflow-hidden border border-plum-subtle bg-blush-muted shrink-0">' +
-                '<img src="' + item.image + '" alt="' + item.title + '" class="w-full h-full object-cover" />' +
-              '</div>' +
-              '<div class="flex flex-col gap-1">' +
-                '<div class="flex flex-wrap items-center gap-gutter-xs">' +
-                  '<span data-design-text-token="label-md" class="font-body text-label-md uppercase px-2.5 py-0.5 rounded-full border border-deep-plum bg-blush-elevated text-deep-plum">' + item.category + '</span>' +
-                  (item.featured ? '<span data-design-text-token="label-md" class="font-body text-label-md px-2.5 py-0.5 rounded-full border border-plum-subtle bg-soft-pinkish-beige text-deep-plum">Luxe Whoosh ✨</span>' : '') +
-                '</div>' +
-                '<h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-plum">' + item.title + '</h2>' +
-              '</div>' +
-            '</div>' +
-            '<div class="flex items-center gap-gutter-sm shrink-0">' +
-              '<button type="button" data-edit-id="' + item.id + '" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum font-body hover:bg-blush-muted transition-colors duration-state-change ease-state-change">' +
-                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>' +
-                '<span data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Edit</span>' +
-              '</button>' +
-              '<button type="button" data-remove-id="' + item.id + '" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-transparent text-deep-plum border border-plum-subtle hover:border-deep-plum hover:bg-blush-muted transition-colors duration-state-change ease-state-change">' +
-                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>' +
-                '<span data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Remove</span>' +
-              '</button>' +
-            '</div>';
-
-          listEl.appendChild(row);
-        });
-      }
-
-      listEl.addEventListener('click', function (e) {
-        var upBtn = e.target.closest('[data-move-up]');
-        var downBtn = e.target.closest('[data-move-down]');
-        var editBtn = e.target.closest('[data-edit-id]');
-        var removeBtn = e.target.closest('[data-remove-id]');
-
-        if (upBtn) {
-          var id = upBtn.getAttribute('data-move-up');
-          var idx = templates.findIndex(function (t) { return t.id === id; });
-          if (idx > 0) {
-            var temp = templates[idx - 1];
-            templates[idx - 1] = templates[idx];
-            templates[idx] = temp;
-            renderList();
-            showBanner('Moved "' + templates[idx - 1].title + '" up in catalog order.', false);
-          }
-        } else if (downBtn) {
-          var id2 = downBtn.getAttribute('data-move-down');
-          var idx2 = templates.findIndex(function (t) { return t.id === id2; });
-          if (idx2 !== -1 && idx2 < templates.length - 1) {
-            var temp2 = templates[idx2 + 1];
-            templates[idx2 + 1] = templates[idx2];
-            templates[idx2] = temp2;
-            renderList();
-            showBanner('Moved "' + templates[idx2 + 1].title + '" down in catalog order.', false);
-          }
-        } else if (editBtn) {
-          var editId = editBtn.getAttribute('data-edit-id');
-          var target = templates.find(function (t) { return t.id === editId; });
-          if (target) {
-            document.getElementById('editor-modal-title').textContent = 'Edit Property Template';
-            document.getElementById('edit-template-id').value = target.id;
-            document.getElementById('edit-title').value = target.title;
-            document.getElementById('edit-category').value = target.category;
-            document.getElementById('edit-image').value = target.image;
-            document.getElementById('edit-featured').checked = target.featured;
-            document.getElementById('editor-modal').hidden = false;
-          }
-        } else if (removeBtn) {
-          var remId = removeBtn.getAttribute('data-remove-id');
-          var remIdx = templates.findIndex(function (t) { return t.id === remId; });
-          if (remIdx !== -1) {
-            lastRemoved = { item: templates[remIdx], index: remIdx };
-            templates.splice(remIdx, 1);
-            renderList();
-            showBanner('Removed "' + lastRemoved.item.title + '" from catalog.', true);
-          }
-        }
-      });
-
-      document.getElementById('add-template-btn').addEventListener('click', function () {
-        document.getElementById('editor-modal-title').textContent = 'Add Property Template';
-        document.getElementById('edit-template-id').value = '';
-        document.getElementById('edit-title').value = '';
-        document.getElementById('edit-category').value = 'STUDIO';
-        document.getElementById('edit-image').value = 'https://lh3.googleusercontent.com/aida/ALJJyrD67wULncOXfrtdHLM9IL4HCX-UuTPlkOGwyImjB7ogXlRRjwktUeLn9igdPcGK-DQrKd2rgCE5KL_ZVqE6C9JIzxS0aIV_wvi5clOPYBnnUEHg_2b900souEpWpncJgnFGDi7H8AlaejVGth5XkaUHii3jM782H6OzQali_Zg9z08_qLRqthB1Wa7i_ofNLkQrX4sWWGzmO9rb6PsqQZsj2c7HY1G34uJmhvwo2lAqR1VbcGc';
-        document.getElementById('edit-featured').checked = false;
-        document.getElementById('editor-modal').hidden = false;
-      });
-
-      document.getElementById('editor-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var id = document.getElementById('edit-template-id').value;
-        var title = document.getElementById('edit-title').value.trim();
-        var category = document.getElementById('edit-category').value;
-        var image = document.getElementById('edit-image').value;
-        var featured = document.getElementById('edit-featured').checked;
-
-        if (id) {
-          var target = templates.find(function (t) { return t.id === id; });
-          if (target) {
-            target.title = title;
-            target.category = category;
-            target.image = image;
-            target.featured = featured;
-            showBanner('Saved changes to "' + title + '".', false);
-          }
-        } else {
-          templates.unshift({
-            id: 't' + Date.now(),
-            title: title,
-            category: category,
-            image: image,
-            featured: featured
-          });
-          showBanner('Added "' + title + '" to the catalog.', false);
-        }
-
-        document.getElementById('editor-modal').hidden = true;
-        renderList();
-      });
-
-      document.getElementById('close-editor-modal').addEventListener('click', function () {
-        document.getElementById('editor-modal').hidden = true;
-      });
-      document.getElementById('cancel-editor-btn').addEventListener('click', function () {
-        document.getElementById('editor-modal').hidden = true;
-      });
-
-      undoRemoveBtn.addEventListener('click', function () {
-        if (lastRemoved) {
-          templates.splice(lastRemoved.index, 0, lastRemoved.item);
-          showBanner('Restored "' + lastRemoved.item.title + '".', false);
-          lastRemoved = null;
-          renderList();
-        }
-      });
-
-      document.getElementById('dismiss-banner-btn').addEventListener('click', function () {
-        statusBanner.hidden = true;
-      });
-
-      document.querySelectorAll('.admin-cat-pill').forEach(function (pill) {
-        pill.addEventListener('click', function () {
-          activeCategory = pill.getAttribute('data-admin-category');
-          document.querySelectorAll('.admin-cat-pill').forEach(function (p) {
-            var isSel = p.getAttribute('data-admin-category') === activeCategory;
-            p.setAttribute('aria-pressed', isSel ? 'true' : 'false');
-            if (isSel) {
-              p.classList.remove('bg-soft-blush', 'border-plum-subtle');
-              p.classList.add('bg-blush-muted', 'border-deep-plum', 'shadow-[0_4px_12px_-2px_rgba(74,21,59,0.18)]');
-            } else {
-              p.classList.add('bg-soft-blush', 'border-plum-subtle');
-              p.classList.remove('bg-blush-muted', 'border-deep-plum', 'shadow-[0_4px_12px_-2px_rgba(74,21,59,0.18)]');
-            }
-          });
-          renderList();
-        });
-      });
-
-      searchInput.addEventListener('input', renderList);
-      document.getElementById('admin-search-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        renderList();
-      });
-      document.getElementById('admin-reset-btn').addEventListener('click', function () {
-        activeCategory = 'ALL';
-        searchInput.value = '';
-        renderList();
-      });
-
-      renderList();
-    })();
-  </script>
-
-
-</body></html>
-
-<!-- FKB Template Preview & Details Modal -->
-<!DOCTYPE html><html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FKB Atelier — Template Preview &amp; Details Modal</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'deep-plum': '#4A153B',
-        'soft-pinkish-beige': '#F5E6E4',
-        'soft-blush': '#FDF4F3',
-        'blush-elevated': '#FFF9F8',
-        'blush-muted': '#EAD7D5',
-        'plum-tint': '#6C3259',
-        'plum-subtle': '#D4C2CA',
-        'logo-black': '#000000',
-        'hot-pink': '#FF1493',
-        'light-primary': '#4A153B',
-        'light-on-primary': '#FDF4F3',
-        'light-secondary': '#FDF4F3',
-        'light-on-secondary': '#4A153B',
-        'light-surface': '#F5E6E4',
-        'light-on-surface': '#4A153B',
-        'light-surface-container': '#FDF4F3',
-        'light-on-surface-container': '#4A153B',
-        'light-surface-container-high': '#FFF9F8',
-        'light-on-surface-container-high': '#4A153B',
-        'light-outline': '#4A153B',
-        'light-outline-variant': '#D4C2CA',
-      },
-      borderRadius: {
-        'none': '0px',
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '32px',
-      },
-      fontFamily: {
-        'display': ['"Playfair Display"', 'sans-serif'],
-        'headline': ['"Playfair Display"', 'sans-serif'],
-        'title': ['"Playfair Display"', 'sans-serif'],
-        'body': ['"Raleway"', 'sans-serif'],
-        'label': ['"Raleway"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '240ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-  </style>
-</head>
-<body class="bg-soft-pinkish-beige text-deep-plum font-body antialiased selection:bg-blush-muted selection:text-deep-plum">
-  <div class="relative min-h-[1024px] flex items-center justify-center p-gutter-xl overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
-
-    <!-- Subtle Low-Opacity Botanical Floral Watermark Texture -->
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 opacity-[0.06] text-deep-plum">
-      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="botanical-floral-watermark" width="320" height="320" patternUnits="userSpaceOnUse">
-            <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M80 280 C82 220, 108 175, 130 120 C145 82, 140 50, 148 28"></path>
-              <path d="M108 175 C80 162, 56 144, 42 122 C65 122, 88 138, 108 175 Z"></path>
-              <path d="M126 132 C154 118, 180 108, 198 86 C176 82, 150 98, 126 132 Z"></path>
-              <path d="M92 228 C64 218, 44 202, 32 184 C54 184, 74 200, 92 228 Z"></path>
-              <circle cx="148" cy="28" r="10"></circle>
-              <path d="M148 10 C158 10, 166 18, 166 28 C166 38, 158 46, 148 46 C138 46, 130 38, 130 28 C130 18, 138 10, 148 10 Z"></path>
-              <path d="M148 4 C164 4, 174 16, 172 30 C170 42, 160 52, 148 52 C136 52, 126 42, 124 30 C122 16, 132 4, 148 4 Z"></path>
-              <path d="M248 296 C252 246, 232 210, 218 170"></path>
-              <path d="M242 238 C264 228, 282 214, 294 196 C274 196, 256 212, 242 238 Z"></path>
-              <path d="M228 198 C206 188, 190 174, 178 158 C196 158, 214 172, 228 198 Z"></path>
-              <circle cx="218" cy="170" r="7"></circle>
-              <path d="M218 156 C226 156, 232 162, 232 170 C232 178, 226 184, 218 184 C210 184, 204 178, 204 170 C204 162, 210 156, 218 156 Z"></path>
-              <path d="M46 58 C54 50, 64 52, 66 60 C58 64, 50 64, 46 58 Z"></path>
-              <path d="M276 74 C284 66, 294 68, 296 76 C288 80, 280 80, 276 74 Z"></path>
-            </g>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#botanical-floral-watermark)"></rect>
-      </svg>
-    </div>
-
-    <!-- Ambient Modal Backdrop Scrim -->
-    <div aria-hidden="true" class="fixed inset-0 z-10 bg-deep-plum/20"></div>
-
-    <!-- Floating Preview & Details Modal -->
-    <main role="dialog" aria-modal="true" aria-labelledby="modal-template-title" class="relative z-20 w-full max-w-5xl bg-soft-blush border border-deep-plum rounded-lg p-gutter-xl shadow-[0_24px_48px_-12px_rgba(74,21,59,0.32)]">
-      <!-- Modal Header -->
-      <header class="flex items-start justify-between gap-gutter-md pb-gutter-lg border-b border-plum-subtle">
-        <div class="flex flex-col gap-gutter-xs">
-          <div class="flex items-center gap-gutter-sm">
-            <span data-design-text-token="label-md" class="font-body text-label-md uppercase px-3 py-0.5 rounded-full border border-deep-plum bg-blush-elevated text-deep-plum">STUDIO</span>
-            <span data-design-text-token="label-md" class="font-body text-label-md px-3 py-0.5 rounded-full border border-plum-subtle bg-soft-pinkish-beige text-deep-plum">Luxe Whoosh ✨</span>
-          </div>
-          <h1 id="modal-template-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-plum">Montmartre Sunlit Loft</h1>
-        </div>
-
-        <a href="../fkb-catalog/FKBPropertyCatalog.html" aria-label="Close template preview and return to catalog" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum hover:bg-blush-muted transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-          <span class="material-symbols-outlined text-[20px]">close</span>
-        </a>
-      </header>
-
-      <!-- Two-Column Preview Gallery & Architectural Details -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl pt-gutter-lg items-start">
-        <!-- Left: Main Image + Switchable Room Plates -->
-        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
-          <div class="aspect-[4/3] rounded-md overflow-hidden border border-deep-plum bg-blush-muted">
-            <img id="main-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrD67wULncOXfrtdHLM9IL4HCX-UuTPlkOGwyImjB7ogXlRRjwktUeLn9igdPcGK-DQrKd2rgCE5KL_ZVqE6C9JIzxS0aIV_wvi5clOPYBnnUEHg_2b900souEpWpncJgnFGDi7H8AlaejVGth5XkaUHii3jM782H6OzQali_Zg9z08_qLRqthB1Wa7i_ofNLkQrX4sWWGzmO9rb6PsqQZsj2c7HY1G34uJmhvwo2lAqR1VbcGc" alt="Montmartre Sunlit Loft main architectural salon view" class="w-full h-full object-cover">
-          </div>
-
-          <div class="grid grid-cols-3 gap-gutter-md" role="group" aria-label="Template gallery views">
-            <button type="button" data-thumb-src="../../images/tpl_studio.jpg" data-thumb-alt="Montmartre Sunlit Loft main architectural salon view" aria-pressed="true" class="thumb-btn aspect-[4/3] rounded overflow-hidden border-2 border-deep-plum bg-blush-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD67wULncOXfrtdHLM9IL4HCX-UuTPlkOGwyImjB7ogXlRRjwktUeLn9igdPcGK-DQrKd2rgCE5KL_ZVqE6C9JIzxS0aIV_wvi5clOPYBnnUEHg_2b900souEpWpncJgnFGDi7H8AlaejVGth5XkaUHii3jM782H6OzQali_Zg9z08_qLRqthB1Wa7i_ofNLkQrX4sWWGzmO9rb6PsqQZsj2c7HY1G34uJmhvwo2lAqR1VbcGc" alt="Salon view" class="w-full h-full object-cover">
-            </button>
-
-            <button type="button" data-thumb-src="../../images/hero_collage_main.jpg" data-thumb-alt="Arched window dining and travertine marble lounge" aria-pressed="false" class="thumb-btn aspect-[4/3] rounded overflow-hidden border border-plum-subtle hover:border-deep-plum bg-blush-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXTwSCvel8ob9Iey6hOqArxq2IY4AnnnmXuCHEuzjX8N_FMzL2SYTp3iGOboLGuFC8AVWgKyOv43zyxZcKnFWzYkuK7-MjLk8tXIVncE8N8eBXKC-DBoeG2luCAY-X3LRr2BiTPml5Ui9cvSP6Zz5LucIY_V2h3_bXQEaN85MAn6E5kBfFOa1HTwOBGRJOQEadQRSy9wQEROnEmdrF_UPS787kEyugQHFPTBQzLAIYhYtrejWj6fwNFeZq" alt="Lounge view" class="w-full h-full object-cover">
-            </button>
-
-            <button type="button" data-thumb-src="../../images/hero_collage_inset.jpg" data-thumb-alt="Curved plaster staircase with brushed brass handrail" aria-pressed="false" class="thumb-btn aspect-[4/3] rounded overflow-hidden border border-plum-subtle hover:border-deep-plum bg-blush-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaSXj3uJLxJGCtiEtF88cw-ZN3S3QjcEBY8rqu6vDohLvfXfD-YBgHIi9903o2raLMrsYknBOMV5iblsFTVXVS_PTb0ygQCj-jh3jdUk0lD7if3qq5CZLWOSxJLDiGPheCFJcAKlGBax3l_TK00pzWsvOJ1Xw5VMkULyxdUOk82e1mFxuzuGotnU3FTO-MeYbJFmgKx7YDeRK6WO-m3VUH6KXf-oWBN0Vu1np3OClGXNikz5VGor3AEBxpWYM" alt="Staircase detail" class="w-full h-full object-cover">
-            </button>
-          </div>
-        </div>
-
-        <!-- Right: Architectural Details & Specifications -->
-        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
-          <div class="flex flex-col gap-gutter-sm">
-            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-plum">Editorial Overview</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-deep-plum text-pretty">
-              An airy Parisian artist loft bathed in southern daylight, pairing tall French casement windows and herringbone oak floors with sculptural bouclé seating and warm plaster finishes.
-            </p>
-          </div>
-
-          <!-- Key Attributes 2x2 Grid -->
-          <div class="grid grid-cols-2 gap-gutter-sm">
-            <div class="bg-blush-elevated border border-plum-subtle rounded p-gutter-md flex flex-col gap-1">
-              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-plum-tint">Footprint</span>
-              <span data-design-text-token="title-md" class="font-body text-title-md text-deep-plum tabular-nums">115 m²</span>
-            </div>
-            <div class="bg-blush-elevated border border-plum-subtle rounded p-gutter-md flex flex-col gap-1">
-              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-plum-tint">Exposure</span>
-              <span data-design-text-token="title-md" class="font-body text-title-md text-deep-plum">South-Facing</span>
-            </div>
-            <div class="bg-blush-elevated border border-plum-subtle rounded p-gutter-md flex flex-col gap-1">
-              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-plum-tint">Room Plates</span>
-              <span data-design-text-token="title-md" class="font-body text-title-md text-deep-plum tabular-nums">6 Views</span>
-            </div>
-            <div class="bg-blush-elevated border border-plum-subtle rounded p-gutter-md flex flex-col gap-1">
-              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-plum-tint">Palette</span>
-              <span data-design-text-token="title-md" class="font-body text-title-md text-deep-plum">Blush &amp; Oak</span>
-            </div>
-          </div>
-
-          <!-- Architectural Highlights -->
-          <div class="flex flex-col gap-gutter-xs border-t border-plum-subtle pt-gutter-md">
-            <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-deep-plum">Included Highlights</span>
-            <ul class="flex flex-col gap-gutter-xs text-deep-plum font-body text-body-md">
-              <li class="flex items-center gap-gutter-sm">
-                <span class="material-symbols-outlined text-[18px] text-deep-plum" aria-hidden="true">check_circle</span>
-                <span data-design-text-token="body-md">Double-height arched gallery salon</span>
-              </li>
-              <li class="flex items-center gap-gutter-sm">
-                <span class="material-symbols-outlined text-[18px] text-deep-plum" aria-hidden="true">check_circle</span>
-                <span data-design-text-token="body-md">Travertine dining &amp; atelier alcove</span>
-              </li>
-              <li class="flex items-center gap-gutter-sm">
-                <span class="material-symbols-outlined text-[18px] text-deep-plum" aria-hidden="true">check_circle</span>
-                <span data-design-text-token="body-md">Customizable theme &amp; finish layers</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Actions (No Download Buttons) -->
-          <div class="pt-gutter-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
-            <a href="../fkb-catalog/FKBPropertyCatalog.html#custom-callout-heading" class="flex-1 inline-flex items-center justify-center px-4 py-3 rounded-full bg-hot-pink text-logo-black border border-logo-black font-body shadow-[0_8px_20px_-4px_rgba(74,21,59,0.22)] hover:opacity-90 transition-opacity duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <span data-design-text-token="label-lg" class="font-body text-label-lg text-logo-black">Customize This Theme</span>
-            </a>
-            <a href="../fkb-catalog/FKBPropertyCatalog.html" class="inline-flex items-center justify-center px-5 py-3 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum font-body hover:bg-blush-muted transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-plum">
-              <span data-design-text-token="label-lg" class="font-body text-label-lg text-deep-plum">Back to Catalog</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </main>
-
-  </div>
-
   <script>
-    (function () {
-      var mainImg = document.getElementById('main-preview-img');
-      var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb-btn'));
+    // ==========================================
+    // 1. CONFIGURATION
+    // ==========================================
+    const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQd_iU_t26fMq6J-Dzf7MqrZmZcDy74eKlkLAy_3cBHDzoaRNhgZ8wNhRx8ncYXX4KR3K0Fzscz9MJ0/pub?gid=0&single=true&output=csv';
+    const FORMSPREE_URL = 'https://formspree.io/f/mqpbdkod';
 
-      thumbs.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          mainImg.src = btn.getAttribute('data-thumb-src');
-          mainImg.alt = btn.getAttribute('data-thumb-alt');
+    // ==========================================
+    // 2. STATE & DOM ELEMENTS
+    // ==========================================
+    let allTemplates = [];
+    let selectedCategory = null;
+    let searchQuery = '';
+    let sortBy = 'newest';
 
-          thumbs.forEach(function (t) {
-            var active = t === btn;
-            t.setAttribute('aria-pressed', active ? 'true' : 'false');
-            if (active) {
-              t.classList.remove('border', 'border-plum-subtle');
-              t.classList.add('border-2', 'border-deep-plum');
-            } else {
-              t.classList.remove('border-2', 'border-deep-plum');
-              t.classList.add('border', 'border-plum-subtle');
-            }
-          });
-        });
+    const catalogGrid = document.getElementById('catalog-grid');
+    const emptyState = document.getElementById('empty-state');
+    const emptyStateTitle = document.getElementById('empty-state-title');
+    const emptyStateSubtitle = document.getElementById('empty-state-subtitle');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+    const searchInput = document.getElementById('search-input-01');
+    const searchForm = document.getElementById('catalog-search-form');
+    const sortSelect = document.getElementById('sort-select');
+    const categoryPills = document.querySelectorAll('.category-pill');
+
+    // ==========================================
+    // 3. FETCH & PARSE GOOGLE SHEET CSV
+    // ==========================================
+    function loadTemplatesFromSheet() {
+      Papa.parse(SHEET_CSV_URL, {
+        download: true,
+        header: true,
+        skipEmptyLines: true,
+        transformHeader: (header) => header.trim(),
+        complete: function(results) {
+          allTemplates = results.data
+            .filter(row => row.Title && row.Image_URL)
+            .map((row, index) => ({
+              id: index,
+              title: (row.Title || '').trim(),
+              category: (row.Category || '').trim().toUpperCase(),
+              imageUrl: (row.Image_URL || '').trim(),
+              description: (row.Description || '').trim(),
+              isLuxe: (row.Luxe_Whoosh || '').trim().toLowerCase() === 'yes'
+            }));
+
+          renderCatalog();
+          renderLuxeShowcase();
+        },
+        error: function(err) {
+          console.error('Error loading CSV:', err);
+          emptyStateTitle.textContent = 'Unable to Load Templates';
+          emptyStateSubtitle.textContent = 'Please check your internet connection or refresh the page.';
+        }
       });
-    })();
+    }
+
+    // ==========================================
+    // 4. RENDER CATALOG CARDS
+    // ==========================================
+    function createCardHTML(item) {
+      const luxeBadge = item.isLuxe
+        ? '<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-deep-plum text-soft-blush font-body text-label-sm uppercase tracking-wider shadow-md">Luxe Whoosh ✨</span>'
+        : '';
+
+      return `
+        <article class="group bg-soft-blush border border-deep-plum rounded-md overflow-hidden flex flex-col justify-between shadow-[0_8px_24px_-8px_rgba(74,21,59,0.14)] hover:shadow-[0_16px_32px_-8px_rgba(74,21,59,0.24)] hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
+          <div>
+            <div class="relative aspect-[4/3] bg-blush-muted border-b border-deep-plum overflow-hidden">
+              <img src="${item.imageUrl}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              ${luxeBadge}
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md uppercase tracking-wider text-plum-tint">${item.category}</span>
+              <h3 class="font-headline text-headline-md text-deep-plum capitalize">${item.title}</h3>
+              <p class="font-body text-body-md text-deep-plum mt-1 line-clamp-3">${item.description}</p>
+            </div>
+          </div>
+          <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+            <button type="button" onclick="openPreviewModal(${item.id})" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-blush-elevated text-deep-plum border border-deep-plum font-body text-label-lg hover:bg-deep-plum hover:text-soft-blush transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]">visibility</span>
+              <span>Preview Design</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCatalog() {
+      let filtered = [...allTemplates];
+
+      if (selectedCategory) {
+        filtered = filtered.filter(item => item.category === selectedCategory);
+      }
+
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        filtered = filtered.filter(item =>
+          item.title.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q)
+        );
+      }
+
+      if (sortBy === 'newest') {
+        filtered.reverse();
+      } else if (sortBy === 'az') {
+        filtered.sort((a, b) => a.title.localeCompare(b.title));
+      }
+
+      if (filtered.length === 0) {
+        catalogGrid.innerHTML = '';
+        emptyState.hidden = false;
+        if (selectedCategory || searchQuery) {
+          emptyStateTitle.textContent = 'No Matching Templates Found';
+          emptyStateSubtitle.textContent = 'Try clearing your search or switching property categories.';
+          resetFiltersBtn.hidden = false;
+        } else {
+          emptyStateTitle.textContent = 'No Templates Currently Listed';
+          emptyStateSubtitle.textContent = 'New curated property templates are being prepared for the catalog.';
+          resetFiltersBtn.hidden = true;
+        }
+      } else {
+        emptyState.hidden = true;
+        catalogGrid.innerHTML = filtered.map(createCardHTML).join('');
+      }
+    }
+
+    function renderLuxeShowcase() {
+      const luxeItems = allTemplates.filter(item => item.isLuxe).reverse();
+      const luxeGrid = document.getElementById('luxe-grid');
+      const luxeEmpty = document.getElementById('luxe-empty');
+
+      if (luxeItems.length === 0) {
+        luxeGrid.innerHTML = '';
+        luxeEmpty.hidden = false;
+      } else {
+        luxeEmpty.hidden = true;
+        luxeGrid.innerHTML = luxeItems.map(createCardHTML).join('');
+      }
+    }
+
+    // ==========================================
+    // 5. FILTER, SEARCH & SORT EVENT LISTENERS
+    // ==========================================
+    categoryPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const category = pill.dataset.category;
+        if (selectedCategory === category) {
+          selectedCategory = null;
+          pill.setAttribute('aria-pressed', 'false');
+          pill.classList.remove('bg-deep-plum', 'text-soft-blush', 'border-deep-plum');
+          pill.classList.add('bg-soft-blush', 'text-deep-plum', 'border-plum-subtle');
+        } else {
+          categoryPills.forEach(p => {
+            p.setAttribute('aria-pressed', 'false');
+            p.classList.remove('bg-deep-plum', 'text-soft-blush', 'border-deep-plum');
+            p.classList.add('bg-soft-blush', 'text-deep-plum', 'border-plum-subtle');
+          });
+          selectedCategory = category;
+          pill.setAttribute('aria-pressed', 'true');
+          pill.classList.remove('bg-soft-blush', 'text-deep-plum', 'border-plum-subtle');
+          pill.classList.add('bg-deep-plum', 'text-soft-blush', 'border-deep-plum');
+        }
+        renderCatalog();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderCatalog();
+    });
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      searchQuery = searchInput.value.trim();
+      renderCatalog();
+    });
+
+    sortSelect.addEventListener('change', (e) => {
+      sortBy = e.target.value;
+      renderCatalog();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      selectedCategory = null;
+      searchQuery = '';
+      searchInput.value = '';
+      categoryPills.forEach(p => {
+        p.setAttribute('aria-pressed', 'false');
+        p.classList.remove('bg-deep-plum', 'text-soft-blush', 'border-deep-plum');
+        p.classList.add('bg-soft-blush', 'text-deep-plum', 'border-plum-subtle');
+      });
+      renderCatalog();
+    });
+
+    // ==========================================
+    // 6. MODALS (PREVIEW, LUXE WHOOSH, CUSTOM DESIGN)
+    // ==========================================
+    window.openPreviewModal = function(id) {
+      const item = allTemplates.find(t => t.id === id);
+      if (!item) return;
+
+      document.getElementById('preview-modal-category').textContent = item.category;
+      document.getElementById('preview-modal-title').textContent = item.title;
+      document.getElementById('preview-modal-image').src = item.imageUrl;
+      document.getElementById('preview-modal-image').alt = item.title;
+      document.getElementById('preview-modal-description').textContent = item.description;
+      document.getElementById('preview-modal-luxe-badge').hidden = !item.isLuxe;
+
+      document.getElementById('preview-modal').hidden = false;
+    };
+
+    document.getElementById('luxe-whoosh-btn').addEventListener('click', () => {
+      document.getElementById('luxe-modal').hidden = false;
+    });
+
+    document.getElementById('open-custom-design-btn').addEventListener('click', () => {
+      document.getElementById('custom-design-modal').hidden = false;
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const modalId = btn.dataset.closeModal;
+        document.getElementById(modalId).hidden = true;
+      });
+    });
+
+    ['luxe-modal', 'preview-modal', 'custom-design-modal'].forEach(modalId => {
+      const modal = document.getElementById(modalId);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.hidden = true;
+      });
+    });
+
+    // ==========================================
+    // 7. PRIVATE CUSTOM DESIGN SUBMISSION (FORMSPREE)
+    // ==========================================
+    document.getElementById('custom-design-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-request-btn');
+      const status = document.getElementById('form-status');
+
+      btn.disabled = true;
+      btn.querySelector('span:last-child').textContent = 'Sending...';
+
+      try {
+        const response = await fetch(FORMSPREE_URL, {
+          method: 'POST',
+          body: new FormData(e.target),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          status.textContent = '✨ Request sent privately to FKB Atelier!';
+          status.hidden = false;
+          e.target.reset();
+          setTimeout(() => {
+            document.getElementById('custom-design-modal').hidden = true;
+            status.hidden = true;
+          }, 2000);
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch (err) {
+        status.textContent = 'Something went wrong. Please try again.';
+        status.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.querySelector('span:last-child').textContent = 'Submit Custom Request';
+      }
+    });
+
+    // Start loading data when page opens
+    loadTemplatesFromSheet();
   </script>
-
-
-</body></html>
+</body>
+</html>
